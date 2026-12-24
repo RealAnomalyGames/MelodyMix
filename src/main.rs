@@ -1,6 +1,7 @@
 mod app;
 mod assets;
 mod ui;
+mod audio;
 
 fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
