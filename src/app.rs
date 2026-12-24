@@ -1,3 +1,4 @@
+
 use eframe::egui;
 
 use crate::assets::AssetStore;
@@ -21,30 +22,66 @@ impl MelodyMixApp {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         let mut visuals = egui::Visuals::dark();
 
-        visuals.panel_fill = egui::Color32::from_rgb(24, 25, 29);
-        visuals.window_fill = egui::Color32::from_rgb(30, 31, 36);
+        let background = egui::Color32::from_rgb(8, 13, 9);
+        let panel = egui::Color32::from_rgb(16, 25, 18);
+        let secondary = egui::Color32::from_rgb(23, 35, 26);
+        let border = egui::Color32::from_rgb(41, 56, 44);
+        let text = egui::Color32::from_rgb(240, 245, 239);
+        let muted = egui::Color32::from_rgb(155, 170, 156);
+        let green = egui::Color32::from_rgb(165, 255, 53);
+        let red = egui::Color32::from_rgb(235, 48, 55);
 
-        visuals.widgets.noninteractive.bg_fill =
-            egui::Color32::from_rgb(30, 31, 36);
+        // Global backgrounds.
+        visuals.panel_fill = background;
+        visuals.window_fill = panel;
+        visuals.extreme_bg_color = background;
+        visuals.faint_bg_color = secondary;
+        visuals.code_bg_color = panel;
 
-        visuals.widgets.inactive.bg_fill =
-            egui::Color32::from_rgb(43, 45, 52);
+        // Text and links.
+        visuals.override_text_color = Some(text);
+        visuals.hyperlink_color = green;
 
+        // Borders and separators.
+        visuals.window_stroke = egui::Stroke::new(1.0, border);
+        visuals.widgets.noninteractive.bg_fill = panel;
+        visuals.widgets.noninteractive.fg_stroke =
+            egui::Stroke::new(1.0, muted);
+
+        // Inactive controls.
+        visuals.widgets.inactive.bg_fill = secondary;
+        visuals.widgets.inactive.fg_stroke =
+            egui::Stroke::new(1.0, text);
+        visuals.widgets.inactive.bg_stroke =
+            egui::Stroke::new(1.0, border);
+
+        // Hovered controls.
         visuals.widgets.hovered.bg_fill =
-            egui::Color32::from_rgb(65, 48, 52);
+            egui::Color32::from_rgb(35, 55, 38);
+        visuals.widgets.hovered.fg_stroke =
+            egui::Stroke::new(1.5, green);
+        visuals.widgets.hovered.bg_stroke =
+            egui::Stroke::new(1.0, green);
 
+        // Active controls.
         visuals.widgets.active.bg_fill =
-            egui::Color32::from_rgb(150, 35, 45);
+            egui::Color32::from_rgb(48, 75, 39);
+        visuals.widgets.active.fg_stroke =
+            egui::Stroke::new(1.5, green);
+        visuals.widgets.active.bg_stroke =
+            egui::Stroke::new(1.0, green);
 
+        // Selection.
         visuals.selection.bg_fill =
-            egui::Color32::from_rgb(165, 255, 53);
-
+            egui::Color32::from_rgb(55, 85, 38);
         visuals.selection.stroke =
-            egui::Stroke::new(
-                1.0,
-                egui::Color32::from_rgb(20, 25, 15),
-            );
+            egui::Stroke::new(1.0, green);
 
+        // Window and menu shadows.
+        visuals.window_shadow = egui::epaint::Shadow::NONE;
+        visuals.popup_shadow = egui::epaint::Shadow::NONE;
+
+        // Apply the theme.
         cc.egui_ctx.set_visuals(visuals);
 
         Self {
@@ -61,21 +98,18 @@ impl eframe::App for MelodyMixApp {
         ctx: &egui::Context,
         _frame: &mut eframe::Frame,
     ) {
-        // Application header
         egui::TopBottomPanel::top("top_bar")
             .exact_height(58.0)
             .show(ctx, |ui| {
                 navigation::top_bar(ui, &mut self.section);
             });
 
-        // Transport area
         egui::TopBottomPanel::bottom("transport")
             .exact_height(58.0)
             .show(ctx, |ui| {
                 workspace::transport_bar(ui);
             });
 
-        // Navigation sidebar
         egui::SidePanel::left("sidebar")
             .default_width(225.0)
             .min_width(180.0)
@@ -83,20 +117,22 @@ impl eframe::App for MelodyMixApp {
             .show(ctx, |ui| {
                 navigation::sidebar(
                     ui,
+                    ctx,
                     &mut self.section,
                     &mut self.selected_pack,
+                    &mut self.assets,
                 );
             });
 
-        // Main workspace
-        egui::CentralPanel::default().show(ctx, |ui| {
-            workspace::main_workspace(
-                ui,
-                ctx,
-                self.section,
-                &mut self.selected_pack,
-                &mut self.assets,
-            );
-        });
+        egui::CentralPanel::default()
+            .show(ctx, |ui| {
+                workspace::main_workspace(
+                    ui,
+                    ctx,
+                    self.section,
+                    &mut self.selected_pack,
+                    &mut self.assets,
+                );
+            });
     }
 }
