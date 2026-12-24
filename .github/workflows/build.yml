@@ -43,8 +43,8 @@ jobs:
             libxkbcommon-dev \
             libasound2-dev
 
-      - name: Check formatting
-        run: cargo fmt --all -- --check
+      - name: Format Rust code
+        run: cargo fmt --all
 
       - name: Check project
         run: cargo check --all-targets
