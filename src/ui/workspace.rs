@@ -21,37 +21,37 @@ const PACKS: [SoundPack; 6] = [
     SoundPack {
         name: "Starter Pack",
         tier: "FREE",
-        description: "The essential sounds to get started.",
+        description: "Get started on your musical journey with the Starter Pack!",
         id: "starter",
     },
     SoundPack {
         name: "Essential Pack",
         tier: "BASIC",
-        description: "Additional instruments and sounds.",
+        description: "Add various sounds to expand your music style!",
         id: "essential",
     },
     SoundPack {
         name: "Rock Pack",
         tier: "ADVANCED",
-        description: "Electric guitars, basses and rock drums.",
+        description: "Rock out with various electric guitars, bass, and drums!",
         id: "rock",
     },
     SoundPack {
         name: "House Pack",
         tier: "PRO",
-        description: "Electronic sounds for dance music.",
+        description: "Get the party moving and grooving with analog synths and four-on-the-floor beats!",
         id: "house",
     },
     SoundPack {
         name: "Classical Pack",
         tier: "ULTIMATE",
-        description: "Orchestral and classical instruments.",
+        description: "Become a music maestro and conduct your own orchestra!",
         id: "classical",
     },
     SoundPack {
         name: "Jazz Pack",
         tier: "BASIC",
-        description: "Jazz instruments and performances.",
+        description: "Get a swing in your groove with various sounds to start your jazz journey!",
         id: "jazz",
     },
 ];
