@@ -98,6 +98,23 @@ impl eframe::App for MelodyMixApp {
         ctx: &egui::Context,
         _frame: &mut eframe::Frame,
     ) {
+        ctx.set_visuals(egui::Visuals::dark());
+
+        egui::CentralPanel::default()
+            .frame(
+                egui::Frame::new()
+                    .fill(egui::Color32::from_rgb(8, 13, 9))
+            )
+            .show(ctx, |ui| {
+                workspace::main_workspace(
+                    ui,
+                    ctx,
+                    self.section,
+                    &mut self.selected_pack,
+                    &mut self.assets,
+                );
+            });
+        
         egui::TopBottomPanel::top("top_bar")
             .exact_height(58.0)
             .show(ctx, |ui| {
@@ -134,5 +151,8 @@ impl eframe::App for MelodyMixApp {
                     &mut self.assets,
                 );
             });
+    }
+    fn clear_color(&self, _visuals: &egui::Visuals) -> [f32; 4] {
+        egui::Color32::from_rgb(8, 13, 9).to_normalized_gamma_f32()
     }
 }
