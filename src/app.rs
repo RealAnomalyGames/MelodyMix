@@ -90,14 +90,27 @@ impl eframe::App for MelodyMixApp {
         ctx: &egui::Context,
         _frame: &mut eframe::Frame,
     ) {
+        let background =
+            egui::Color32::from_rgb(8, 13, 9);
+
         egui::TopBottomPanel::top("top_bar")
             .exact_height(58.0)
+            .frame(
+                egui::Frame::new()
+                    .fill(background)
+                    .inner_margin(egui::Margin::ZERO),
+            )
             .show(ctx, |ui| {
                 navigation::top_bar(ui, &mut self.section);
             });
 
         egui::TopBottomPanel::bottom("transport")
             .exact_height(58.0)
+            .frame(
+                egui::Frame::new()
+                    .fill(background)
+                    .inner_margin(egui::Margin::ZERO),
+            )
             .show(ctx, |ui| {
                 workspace::transport_bar(ui);
             });
@@ -106,6 +119,11 @@ impl eframe::App for MelodyMixApp {
             .default_width(225.0)
             .min_width(180.0)
             .resizable(true)
+            .frame(
+                egui::Frame::new()
+                    .fill(background)
+                    .inner_margin(egui::Margin::ZERO),
+            )
             .show(ctx, |ui| {
                 navigation::sidebar(
                     ui,
@@ -119,7 +137,8 @@ impl eframe::App for MelodyMixApp {
         egui::CentralPanel::default()
             .frame(
                 egui::Frame::new()
-                    .fill(egui::Color32::from_rgb(8, 13, 9)),
+                    .fill(background)
+                    .inner_margin(egui::Margin::ZERO),
             )
             .show(ctx, |ui| {
                 workspace::main_workspace(
