@@ -157,6 +157,7 @@ fn home_page(ui: &mut egui::Ui) {
                     egui::RichText::new(
                         "Your workspace is ready.",
                     )
+                    .color(egui::Color32::from_rgb(240, 245, 239))
                     .size(17.0)
                     .strong(),
                 );
@@ -309,6 +310,7 @@ fn soundpacks_page(
                                 egui::RichText::new(pack.name)
                                     .size(19.0)
                                     .strong(),
+                                    .color(egui::Color32::from_rgb(240, 245, 239))
                             );
 
                             ui.label(
