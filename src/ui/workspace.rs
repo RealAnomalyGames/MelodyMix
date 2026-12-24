@@ -259,9 +259,9 @@ fn soundpacks_page(
 
             egui::Frame::group(ui.style())
                 .fill(if selected {
-                    egui::Color32::from_rgb(39, 45, 35)
+                    egui::Color32::from_rgb(35, 55, 38)
                 } else {
-                    egui::Color32::from_rgb(30, 31, 36)
+                    egui::Color32::from_rgb(16, 25, 18)
                 })
                 .show(ui, |ui| {
                     ui.horizontal(|ui| {
@@ -280,7 +280,7 @@ fn soundpacks_page(
                             egui::Frame::new()
                                 .fill(
                                     egui::Color32::from_rgb(
-                                        43, 45, 52,
+                                        23, 35, 26,
                                     ),
                                 )
                                 .show(ui, |ui| {
