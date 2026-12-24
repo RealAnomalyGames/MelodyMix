@@ -17,7 +17,7 @@ const MUTED: egui::Color32 =
     egui::Color32::from_rgb(155, 170, 156);
 
 const PANEL: egui::Color32 =
-    egui::Color32::from_rgb(16, 25, 18);
+    egui::Color32::from_rgb(8, 13, 9);
 
 const SELECTED: egui::Color32 =
     egui::Color32::from_rgb(35, 55, 38);
