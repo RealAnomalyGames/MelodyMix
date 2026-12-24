@@ -2,6 +2,7 @@ use eframe::egui;
 
 use crate::app::Section;
 use crate::assets::AssetStore;
+use crate::audio::AudioEngine;
 
 const RED: egui::Color32 =
     egui::Color32::from_rgb(235, 48, 55);
@@ -61,6 +62,7 @@ pub fn main_workspace(
     section: Section,
     selected_pack: &mut Option<usize>,
     assets: &mut AssetStore,
+    audio: &mut AudioEngine,
 ) {
     ui.add_space(20.0);
 
@@ -78,7 +80,7 @@ pub fn main_workspace(
             );
         }
 
-        Section::Settings => settings_page(ui),
+        Section::Settings => settings_page(ui, audio),
     }
 }
 
@@ -349,19 +351,95 @@ fn soundpacks_page(
     });
 }
 
-fn settings_page(ui: &mut egui::Ui) {
+fn settings_page(
+    ui: &mut egui::Ui,
+    audio: &mut AudioEngine,
+) {
     ui.heading("Settings");
 
     ui.add_space(8.0);
 
-    ui.label(
-        egui::RichText::new(
-            "Configure your MelodyMix application.",
-        )
-        .color(egui::Color32::GRAY),
-    );
+    ui.label("Configure your MelodyMix application.");
 
     ui.add_space(25.0);
+
+    egui::Frame::group(ui.style())
+        .show(ui, |ui| {
+            ui.heading("Audio Output");
+
+            ui.add_space(10.0);
+
+            ui.horizontal(|ui| {
+                ui.label("Output device:");
+
+                let selected = audio
+                    .selected_device()
+                    .unwrap_or("No device selected")
+                    .to_string();
+
+                egui::ComboBox::from_id_salt("audio_output_device")
+                    .selected_text(selected)
+                    .show_ui(ui, |ui| {
+                        let devices = audio.device_names().to_vec();
+
+                        for device in devices {
+                            if ui.selectable_label(
+                                audio.selected_device() == Some(&device),
+                                &device,
+                            ).clicked() {
+                                if let Err(error) =
+                                    audio.select_output_device(&device)
+                                {
+                                    audio.status = error;
+                                }
+                            }
+                        }
+                    });
+
+                if ui.button("Refresh").clicked() {
+                    audio.refresh_devices();
+                }
+            });
+
+            ui.add_space(12.0);
+
+            ui.heading("WAV Playback Test");
+
+            ui.label("WAV file path:");
+
+            ui.text_edit_singleline(
+                &mut audio.test_sample_path,
+            );
+
+            if ui.button("Load WAV").clicked() {
+                audio.load_test_sample();
+            }
+
+            ui.add_space(8.0);
+
+            ui.horizontal(|ui| {
+                if ui.button("Play C4").clicked() {
+                    audio.play_test_melodic(60);
+                }
+
+                if ui.button("Play C5").clicked() {
+                    audio.play_test_melodic(72);
+                }
+
+                if ui.button("Play One-Shot").clicked() {
+                    audio.play_test_one_shot();
+                }
+            });
+
+            ui.add_space(12.0);
+
+            ui.label(
+                egui::RichText::new(&audio.status)
+                    .color(egui::Color32::from_rgb(165, 255, 53)),
+            );
+        });
+
+    ui.add_space(20.0);
 
     egui::Frame::group(ui.style())
         .show(ui, |ui| {
@@ -372,16 +450,8 @@ fn settings_page(ui: &mut egui::Ui) {
             ui.label("Version: 1.0.0");
             ui.label("Language: Rust");
             ui.label("Interface: egui");
-            ui.label("Build system: Cargo");
-
-            ui.add_space(15.0);
-
-            ui.label(
-                egui::RichText::new(
-                    "Additional settings will be introduced in later milestones.",
-                )
-                .color(egui::Color32::GRAY),
-            );
+            ui.label("Audio: CPAL");
+            ui.label("WAV Decoder: Hound");
         });
 }
 
